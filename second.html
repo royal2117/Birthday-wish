@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Summaiya 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background-image:url("bc.jpg");
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      background-attachment:fixed;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      position:relative;
+      overflow:hidden;
+    }
+
+    body::after{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.6);
+      z-index:0;
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      width:100%;
+      max-width:500px;
+      padding:20px;
+    }
+
+    .open-btn{
+      padding:15px 35px;
+      font-size:20px;
+      border:none;
+      border-radius:30px;
+      background:#ff1493;
+      color:white;
+      cursor:pointer;
+      box-shadow:0 0 20px #ff1493;
+      transition:0.3s;
+    }
+
+    .open-btn:hover{
+      background:#ff69b4;
+      box-shadow:0 0 35px #ff69b4;
+    }
+
+    .content{
+      display:none;
+      animation:fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:scale(0.9);}
+      to{opacity:1; transform:scale(1);}
+    }
+
+    .title{
+      font-family:'Great Vibes', cursive;
+      font-size:42px;
+      color:#ff1493;
+      margin-bottom:20px;
+      text-shadow:0 0 20px #ff1493;
+    }
+
+    .quote-box{
+      padding:25px;
+      border-radius:20px;
+      background:rgba(0,0,0,0.7);
+      line-height:1.8;
+      font-size:16px;
+      animation:glow 4s infinite alternate;
+      white-space:pre-line;
+    }
+
+    @keyframes glow{
+      0%{box-shadow:0 0 15px #ff1493;}
+      50%{box-shadow:0 0 20px #ff69b4;}
+      100%{box-shadow:0 0 25px #ff0000;}
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Open Button First -->
+  <button class="open-btn" onclick="openMessage()">Open Your Message 💌</button>
+
+  <!-- Hidden Content -->
+  <div class="content" id="content">
+    <div class="title">Dear Summaiya 💖</div>
+    <div class="quote-box" id="typing"></div>
+
+    </div>
+  </div>
+
+</div>
+
+<audio id="bg-music" loop>
+  <source src="musics.mp3" type="audio/mp3">
+</audio>
+
+<script>
+  function openMessage(){
+    document.querySelector(".open-btn").style.display="none";
+    document.getElementById("content").style.display="block";
+
+    var music = document.getElementById("bg-music");
+    music.play();
+
+    typeEffect(); // start typing
+  }
+
+  const text = `Happy Birthday, My Forever Bestie ❤️
+
+From the day you came into my life, everything became brighter and more meaningful. You’re not just my best friend… you’re my safe place, my biggest support, and the one person who understands my silence without needing words.
+
+Thank you for standing by me in my worst moods, my stupid moments, and my happiest days. You’ve seen every version of me and still chose to stay — and that means more than I can ever explain.
+
+I pray that this year brings you endless happiness, peace in your heart, success in your dreams, and a life filled with the same love and kindness that you give to everyone around you.
+
+No matter where life takes us, remember one thing — you’ll always have me. Always.
+
+Happy Birthday, Summaiya 🎂 ✨
+Forever proud of you. Forever grateful for you.
+
+— Rahman ❤️`;
+
+  let index = 0;
+  const speed = 25;
+
+  function typeEffect(){
+    const typingElement = document.getElementById("typing");
+
+    if(index < text.length){
+      typingElement.innerHTML += text.charAt(index);
+      index++;
+      setTimeout(typeEffect, speed);
+    }
+  }
+</script>
+
+</body>
+</html>
